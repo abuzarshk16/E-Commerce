@@ -1,0 +1,29 @@
+# Dependencies
+**/node_modules/
+
+# Build output and caches
+**/.next/
+**/out/
+**/dist/
+**/build/
+**/coverage/
+**/.turbo/
+**/.cache/
+*.tsbuildinfo
+
+# Local environment files; keep example templates
+.env
+.env.*
+**/.env
+**/.env.*
+!**/.env.example
+
+# Runtime data
+e-commerce-back/uploads/
+*.log
+
+# Temporary and operating-system files
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db

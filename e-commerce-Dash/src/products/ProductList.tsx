@@ -50,8 +50,9 @@ const ProductList = () => {
                             }}
                         />
                         <TextField source="en_name" label={translate("pos.products.columns.name")} />
-                        <NumberField source="price" options={{ style: 'currency', currency: 'EGP' }} />
+                        <NumberField source="price" options={{ style: 'currency', currency: 'PKR' }} />
                         <FunctionField label={translate("pos.products.columns.discount")} render={record => `${record.discount ?? 0}%`} />
+                        <BooleanField source="isFeatured" label={translate("pos.products.form.featured")} />
                         <ReferenceField source="subcategoryId" reference="subcategories" link="show">
                             <TextField source="en_name" />
                         </ReferenceField>

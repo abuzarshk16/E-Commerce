@@ -47,7 +47,7 @@ const OrderList = () => (
                     } catch { return 0; }
                 }}
             />
-            <NumberField source="totalAmount" options={{ style: 'currency', currency: 'EGP' }} />
+            <NumberField source="totalAmount" options={{ style: 'currency', currency: 'PKR' }} />
             <SelectField
                 source="paymentMethod"
                 choices={[

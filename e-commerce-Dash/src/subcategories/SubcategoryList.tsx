@@ -108,15 +108,6 @@ const SubcategoryGrid = () => {
                 <ReferenceField source="categoryId" reference="categories" link="show">
                   <CategoryChip />
                 </ReferenceField>
-                {record.ar_name && (
-                  <Typography
-                    variant="body2"
-                    align="center"
-                    color="text.secondary"
-                  >
-                    {record.ar_name} / {record.fr_name}
-                  </Typography>
-                )}
               </CardContent>
               <CardActions sx={{ justifyContent: "center" }}>
                 <EditButton />
@@ -138,7 +129,6 @@ const GroupedTable = () => {
       <TableHead>
         <TableRow>
           <TableCell>{translate("pos.subcategories.columns.name_en")}</TableCell>
-          <TableCell>{translate("pos.subcategories.columns.name_ar_fr")}</TableCell>
           <TableCell>{translate("pos.subcategories.columns.categories")}</TableCell>
           <TableCell align="center">{translate("pos.subcategories.columns.status")}</TableCell>
           <TableCell align="center">{translate("pos.subcategories.columns.actions")}</TableCell>
@@ -160,10 +150,10 @@ const GroupedTable = () => {
   if (error) return null;
 
   const grouped = React.useMemo(() => {
-    const map = new Map<string, { en_name: string; ar_name: string; fr_name: string; categoryIds: string[]; ids: string[]; allActive: boolean; someActive: boolean }>();
+    const map = new Map<string, { en_name: string; categoryIds: string[]; ids: string[]; allActive: boolean; someActive: boolean }>();
     data.forEach((r: any) => {
       if (!map.has(r.en_name)) {
-        map.set(r.en_name, { en_name: r.en_name, ar_name: r.ar_name, fr_name: r.fr_name, categoryIds: [], ids: [], allActive: true, someActive: false });
+        map.set(r.en_name, { en_name: r.en_name, categoryIds: [], ids: [], allActive: true, someActive: false });
       }
       const entry = map.get(r.en_name)!;
       if (!entry.categoryIds.includes(r.categoryId)) {
@@ -194,7 +184,6 @@ const GroupedTable = () => {
       <TableHead>
         <TableRow>
           <TableCell>{translate("pos.subcategories.columns.name_en")}</TableCell>
-          <TableCell>{translate("pos.subcategories.columns.name_ar_fr")}</TableCell>
           <TableCell>{translate("pos.subcategories.columns.categories")}</TableCell>
           <TableCell align="center">{translate("pos.subcategories.columns.status")}</TableCell>
           <TableCell align="center">{translate("pos.subcategories.columns.actions")}</TableCell>
@@ -204,7 +193,6 @@ const GroupedTable = () => {
         {grouped.map((g) => (
           <TableRow key={g.en_name}>
             <TableCell sx={{ fontWeight: 600 }}>{g.en_name} {g.ids.length > 1 && <Chip label={`×${g.ids.length}`} size="small" sx={{ ml: 1 }} />}</TableCell>
-            <TableCell>{g.ar_name} / {g.fr_name}</TableCell>
             <TableCell>
               <Box sx={{ display: "flex", gap: 0.5, flexWrap: "wrap" }}>
                 {g.categoryIds.map(cid => (

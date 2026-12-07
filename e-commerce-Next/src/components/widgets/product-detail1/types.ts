@@ -109,7 +109,7 @@ const PRODUCT_DETAILS = {
   price: {
     regular: 80.0,
     sale: 69.0,
-    currency: "USD",
+    currency: "PKR",
   },
   hinges: {
     size: {

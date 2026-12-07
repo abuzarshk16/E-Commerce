@@ -35,18 +35,14 @@ const customEnglishMessages: TranslationMessages = {
       remove: "Remove",
       choose_files: "Choose files",
       name_en: "Name (EN)",
-      name_ar: "Name (AR)",
-      name_fr: "Name (FR)",
       description_en: "Description (EN)",
-      description_ar: "Description (AR)",
-      description_fr: "Description (FR)",
     },
     subcategories: {
       search: "Search subcategories...",
       columns: {
         name_en: "Name (EN)",
-        name_ar_fr: "Name (AR) / Name (FR)",
         categories: "Categories",
+        banners: "Home banners",
         status: "Status",
         actions: "Actions",
       },
@@ -89,6 +85,7 @@ const customEnglishMessages: TranslationMessages = {
         name: "Name",
         discount: "Discount",
         active: "Active",
+        featured: "Featured",
       },
       form: {
         name_en: "Name (EN)",
@@ -104,6 +101,7 @@ const customEnglishMessages: TranslationMessages = {
         category: "Category",
         subcategory: "Subcategory",
         active: "Active",
+        featured: "Show on homepage",
         product_images: "Product Images",
         upload_images_help: "Upload additional product images (these are separate from color-specific images in Variants above).",
         upload_images_help_edit: "Upload additional product images.",
@@ -121,8 +119,7 @@ const customEnglishMessages: TranslationMessages = {
         cm: "cm",
       },
       currency: {
-        egp: "EGP",
-        eur: "€",
+        pkr: "PKR",
       },
       notification: {
         created: "Product created",

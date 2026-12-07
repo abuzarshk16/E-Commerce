@@ -1,7 +1,7 @@
 "use client";
 
-import { Heart, LogOut, Menu, Search, ShoppingCart, User as UserIcon, X } from "lucide-react";
-import { useContext, useEffect, useState, useRef } from "react";
+import { Heart, LogOut, Menu, ShoppingBag, User as UserIcon } from "lucide-react";
+import { useContext, useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -19,7 +19,7 @@ import {
   AccordionTrigger,
 } from "@/components/base/accordion";
 import { Button } from "@/components/base/button";
-import { Input } from "@/components/base/input";
+
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -35,7 +35,6 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/base/sheet";
-import { LocaleSwitcher } from "@/components/widgets/locale-switcher";
 import { cn } from "@/lib/utils";
 
 interface MenuItem {
@@ -71,9 +70,9 @@ interface Navbar1Props {
 const Navbar1 = ({
   logo = {
     url: "/",
-    src: "/logo.jpg",
-    alt: "logo",
-    title: "Store",
+    src: "/group1-logo.svg",
+    alt: "Group1 logo",
+    title: "Group1",
   },
   menu: menuProp,
   auth = {
@@ -88,8 +87,6 @@ const Navbar1 = ({
   const router = useRouter();
   const [mounted, setMounted] = useState(false);
   const [subcategories, setSubcategories] = useState<any[]>([]);
-  const [searchQuery, setSearchQuery] = useState("");
-  const searchInputRef = useRef<HTMLInputElement>(null);
   useEffect(() => { setMounted(true); }, []);
   useEffect(() => {
     api.get("/subcategory").then(res => {
@@ -98,15 +95,6 @@ const Navbar1 = ({
     }).catch(() => {});
   }, []);
   const isLoggedIn = mounted && !!userToken && !!userData;
-
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    const q = searchQuery.trim();
-    if (q) {
-      router.push(`/products?search=${encodeURIComponent(q)}`);
-      setSearchQuery("");
-    }
-  };
 
   const getLocaleName = (item: any) => item[`${locale}_name`] || item.en_name;
 
@@ -136,9 +124,11 @@ const Navbar1 = ({
   };
 
   return (
-    <section className={cn("container mx-auto px-4 py-4", className)}>
+    <>
+    <header className={cn("sticky top-0 z-40 border-b border-gray-100 bg-white/95 backdrop-blur-sm", className)}>
+      <div className="container mx-auto px-4 py-3">
         {/* Desktop Menu */}
-        <nav className="hidden items-center lg:flex">
+        <nav className="hidden items-center justify-between gap-6 lg:flex">
           <div className="flex flex-1 justify-start">
             <NavigationMenu>
               <NavigationMenuList>
@@ -147,38 +137,17 @@ const Navbar1 = ({
             </NavigationMenu>
           </div>
 
-          <form onSubmit={handleSearch} className="relative mx-4 flex-1 max-w-md">
-            <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-            <Input
-              ref={searchInputRef as any}
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={t("search")}
-              className="w-full pl-10 pr-8"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => { setSearchQuery(""); searchInputRef.current?.focus(); }}
-                className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-              >
-                <X className="size-4" />
-              </button>
-            )}
-          </form>
-
-          <Link href={logo.url} className="mx-auto">
+          <Link href={logo.url} className="mx-auto shrink-0">
             <Image
               src={logo.src}
               width={120}
-              height={120}
+              height={60}
               alt={logo.alt}
-              className="object-contain"
+              className="h-10 w-auto object-contain"
             />
           </Link>
 
           <div className="flex flex-1 items-center justify-end gap-2">
-            <LocaleSwitcher />
             <CartIcon />
             <WishlistIcon />
             {isLoggedIn ? (
@@ -203,18 +172,21 @@ const Navbar1 = ({
 
         {/* Mobile Menu */}
         <div className="block lg:hidden">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-3">
             <Link href={logo.url} className="flex items-center gap-2">
               <Image
                 src={logo.src}
                 width={120}
-                height={120}
+                height={60}
                 alt={logo.alt}
-                className="object-contain"
+                className="h-9 w-auto object-contain"
               />
             </Link>
+            <div className="flex items-center gap-1">
+              <CartIcon />
+              <WishlistIcon />
             <Sheet>
-              <SheetTrigger render={<Button variant="outline" size="icon" />}><Menu className="size-4" /></SheetTrigger>
+              <SheetTrigger render={<Button variant="ghost" size="icon" aria-label="Open menu" />}><Menu className="size-5" /></SheetTrigger>
               <SheetContent className="overflow-y-auto">
                 <SheetHeader>
                   <SheetTitle>
@@ -222,24 +194,14 @@ const Navbar1 = ({
                       <Image
                         src={logo.src}
                         width={120}
-                        height={120}
+                        height={60}
                         alt={logo.alt}
-                        className="object-contain"
+                        className="h-10 w-auto object-contain"
                       />
                     </Link>
                   </SheetTitle>
                 </SheetHeader>
                 <div className="flex flex-col gap-6 p-4">
-                  <form onSubmit={handleSearch} className="relative">
-                    <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-                    <Input
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder={t("search")}
-                      className="w-full pl-10"
-                    />
-                  </form>
-
                   <Accordion
                     className="flex w-full flex-col gap-4"
                   >
@@ -247,9 +209,6 @@ const Navbar1 = ({
                   </Accordion>
 
                     <div className="flex flex-col gap-3">
-                      <div className="flex items-center gap-2">
-                        <LocaleSwitcher />
-                      </div>
                     <div className="flex items-center gap-2">
                       <CartIcon />
                       <WishlistIcon />
@@ -275,9 +234,22 @@ const Navbar1 = ({
                 </div>
               </SheetContent>
             </Sheet>
+            </div>
           </div>
         </div>
-    </section>
+      </div>
+    </header>
+    <Link
+      href="/products"
+      aria-label="Shop the latest collection"
+      className="announcement-marquee bg-black text-white"
+    >
+      <span className="announcement-marquee-track text-[10px] font-bold uppercase tracking-[0.22em] md:text-xs">
+        <span className="px-8">New arrivals - Everyday essentials - Shop the latest</span>
+        <span className="px-8" aria-hidden="true">New arrivals - Everyday essentials - Shop the latest</span>
+      </span>
+    </Link>
+    </>
   );
 };
 
@@ -303,7 +275,7 @@ const renderMenuItem = (item: MenuItem) => {
     <NavigationMenuItem key={item.title}>
       <NavigationMenuLink
         href={item.url}
-        className="group inline-flex h-10 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-muted hover:text-accent-foreground"
+      className="group inline-flex h-10 w-max items-center justify-center rounded-none bg-transparent px-3 py-2 text-xs font-semibold uppercase tracking-[0.12em] transition-colors hover:bg-transparent hover:text-muted-foreground"
       >
         {item.title}
       </NavigationMenuLink>
@@ -341,8 +313,8 @@ const CartIcon = () => {
   const [mounted, setMounted] = useState(false)
   useEffect(() => { setMounted(true) }, [])
   return (
-    <Link href="/cart" className="relative flex size-10 items-center justify-center rounded-md transition-colors hover:bg-muted">
-      <ShoppingCart className="size-5" />
+    <Link href="/cart" aria-label="Shopping bag" className="relative flex size-10 items-center justify-center rounded-md transition-colors hover:bg-muted">
+      <ShoppingBag className="size-5" />
       {mounted && itemCount > 0 && (
         <span className="absolute -top-0.5 -right-0.5 flex size-4 items-center justify-center rounded-full bg-primary text-[10px] font-medium text-primary-foreground">
           {itemCount > 9 ? "9+" : itemCount}

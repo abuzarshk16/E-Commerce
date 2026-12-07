@@ -29,8 +29,6 @@ const CategoryEdit = () => {
     <Edit title={<CategoryTitle />}>
       <SimpleForm>
         <TextInput source="en_name" validate={required()} fullWidth />
-        <TextInput source="ar_name" fullWidth />
-        <TextInput source="fr_name" fullWidth />
         <ImageInput
           source="image"
           label={translate("pos.categories.form.image")}

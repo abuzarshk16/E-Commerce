@@ -29,6 +29,7 @@ export const AddressFields = () => {
             <Input
               {...field}
               id="checkout-country"
+              readOnly
               aria-invalid={fieldState.invalid}
             />
             {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
@@ -84,7 +85,7 @@ export const AddressFields = () => {
               className="text-sm font-normal"
               htmlFor="checkout-state"
             >
-              State
+              Province
             </FieldLabel>
             <Input
               {...field}
@@ -105,7 +106,7 @@ export const AddressFields = () => {
                 className="text-sm font-normal"
                 htmlFor="checkout-zipCode"
               >
-                ZIP Code
+                Postal Code
               </FieldLabel>
               <Input
                 {...field}

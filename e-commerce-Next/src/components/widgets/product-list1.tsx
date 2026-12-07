@@ -49,7 +49,7 @@ const PRODUCTS_LIST: ProductList = [
     price: {
       regular: 499.0,
       sale: 399.0,
-      currency: "USD",
+      currency: "PKR",
     },
     badge: {
       text: "Selling fast!",
@@ -67,7 +67,7 @@ const PRODUCTS_LIST: ProductList = [
       "A denim puffer with tonal blues, perfect for layering across seasons.",
     price: {
       regular: 180.0,
-      currency: "USD",
+      currency: "PKR",
     },
   },
   {
@@ -81,7 +81,7 @@ const PRODUCTS_LIST: ProductList = [
       "A refined bag that easily switches from shoulder to crossbody or top-handle.",
     price: {
       regular: 420.0,
-      currency: "USD",
+      currency: "PKR",
     },
     badge: {
       text: "New",

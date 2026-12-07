@@ -1,7 +1,20 @@
 /** Auth routes: email/password signup & login, Google OAuth, email verification, password reset */
 import { Router } from "express";
 import passport from "passport";
-import { initPassport } from "./passport.config.js";
+
+import { softAuth } from "../../common/middleware/auth.js";
+import {
+  googleLoginRateLimiter,
+  googleSignupRateLimiter,
+  loginRateLimiter,
+  passwordResetRateLimiter,
+  passwordResetRequestRateLimiter,
+  signupRateLimiter,
+  tokenRefreshRateLimiter,
+  verificationEmailRateLimiter,
+} from "../../common/utils/rateLimit.js";
+import { validateInput } from "../../common/utils/validate.js";
+
 import {
   googleSignupHandler,
   googleLoginHandler,
@@ -13,14 +26,12 @@ import {
   resetPasswordHandler,
   refreshAccessToken,
 } from "./auth.service.js";
-import { validateInput } from "../../common/utils/validate.js";
-import { rateLimiter } from "../../common/utils/rateLimit.js";
-import { softAuth } from "../../common/middleware/auth.js";
 import {
   signupValidate,
   loginValidate,
   resetPasswordValidate,
 } from "./auth.validate.js";
+import { initPassport } from "./passport.config.js";
 
 const router = Router();
 
@@ -38,7 +49,7 @@ const ensurePassport = (req: any, res: any, next: any) => {
  * @query { role } - Optional role to assign to new user (admin|user|superAdmin)
  * @returns { Redirect } 302 Redirect to Google
  */
-router.get("/google/signup", ensurePassport, (req, res, next) => {
+router.get("/google/signup", googleSignupRateLimiter, ensurePassport, (req, res, next) => {
   const role = (req.query.role as string) || "user";
   if (!validRoles.includes(role as any)) {
     return res
@@ -89,6 +100,7 @@ router.get(
  */
 router.get(
   "/google/login",
+  googleLoginRateLimiter,
   ensurePassport,
   passport.authenticate("google-login", {
     scope: ["profile", "email"],
@@ -133,7 +145,13 @@ router.get(
  * @throws { 400 } Email already exists / Passwords do not match
  * @throws { 500 } Internal server error
  */
-router.post("/signup", softAuth, validateInput(signupValidate), signupHandler);
+router.post(
+  "/signup",
+  signupRateLimiter,
+  softAuth,
+  validateInput(signupValidate),
+  signupHandler,
+);
 /**
  * @route POST /auth/login
  * @desc Email/password login
@@ -147,7 +165,12 @@ router.post("/signup", softAuth, validateInput(signupValidate), signupHandler);
  * @throws { 500 } Internal server error
  * @success { 200 } Login successful
  */
-router.post("/login", validateInput(loginValidate), loginHandler);
+router.post(
+  "/login",
+  loginRateLimiter,
+  validateInput(loginValidate),
+  loginHandler,
+);
 /**
  * @route GET /v1/auth/verify-email/:token
  * @desc Verify user email address using JWT token
@@ -166,7 +189,11 @@ router.get("/verify-email/:token", verifyEmail);
  * @throws { 400 } User not found
  * @throws { 500 } Internal server error
  */
-router.post("/resend-verify-email", rateLimiter(60), resendVerifyEmail);
+router.post(
+  "/resend-verify-email",
+  verificationEmailRateLimiter,
+  resendVerifyEmail,
+);
 /**
  * @route POST /v1/auth/forgot-password
  * @desc Send password reset link to user email
@@ -175,7 +202,11 @@ router.post("/resend-verify-email", rateLimiter(60), resendVerifyEmail);
  * @returns { 200 } { message } - Reset link sent if email exists
  * @throws { 500 } Internal server error
  */
-router.post("/forgot-password", rateLimiter(60), forgotPasswordHandler);
+router.post(
+  "/forgot-password",
+  passwordResetRequestRateLimiter,
+  forgotPasswordHandler,
+);
 /**
  * @route POST /v1/auth/reset-password/:token
  * @desc Reset password using token received via email
@@ -188,9 +219,9 @@ router.post("/forgot-password", rateLimiter(60), forgotPasswordHandler);
 router.post(
   "/reset-password/:token",
   validateInput(resetPasswordValidate),
-  rateLimiter(60),
+  passwordResetRateLimiter,
   resetPasswordHandler,
 );
 
-router.post('/access-token', refreshAccessToken);
+router.post("/access-token", tokenRefreshRateLimiter, refreshAccessToken);
 export default router;

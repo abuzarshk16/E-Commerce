@@ -132,7 +132,7 @@ const UserProfile = () => {
               <Typography><strong>{translate("pos.users.info.email")}:</strong> {user?.email}</Typography>
               <Typography><strong>{translate("pos.users.info.role")}:</strong> {user?.role}</Typography>
               <Typography><strong>{translate("pos.users.info.active")}:</strong> {user?.isActive ? "Yes" : "No"}</Typography>
-              <Typography><strong>{translate("pos.users.info.joined")}:</strong> {user?.createdAt ? new Date(user.createdAt).toLocaleDateString() : "N/A"}</Typography>
+              <Typography><strong>{translate("pos.users.info.joined")}:</strong> {user?.createdAt ? new Date(user.createdAt).toLocaleDateString("en-PK") : "N/A"}</Typography>
             </Box>
             <Box sx={{ display: "flex", gap: 2 }}>
               <Button variant="contained" onClick={handleSave} disabled={saving}>

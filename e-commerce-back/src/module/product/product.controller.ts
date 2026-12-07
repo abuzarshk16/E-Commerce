@@ -13,6 +13,7 @@ import {
   getProductById,
   softDeleteProduct,
   getActiveProducts,
+  getFeaturedProducts,
   getActiveProductById,
   getProductsByCategory,
   getProductsBySubcategory,
@@ -122,6 +123,12 @@ router.get("/category/:categoryId", getProductsByCategory);
  * @throws { 500 } Internal server error
  */
 router.get("/subcategory/:subcategoryId", getProductsBySubcategory);
+/**
+ * @route GET /products/featured
+ * @desc List active featured products for the storefront homepage
+ * @access Public
+ */
+router.get("/featured", getFeaturedProducts);
 /**
  * @route GET /products
  * @desc List active products with filter, sort, and pagination

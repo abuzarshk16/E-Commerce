@@ -14,7 +14,6 @@ import {
   FOOTER_LINKS,
 } from "./types";
 import type { EcommerceFooter1Props } from "./types";
-import { LocaleSwitcher } from "@/components/widgets/locale-switcher";
 
 const EcommerceFooter1 = ({
   footerLinks = FOOTER_LINKS,
@@ -24,7 +23,7 @@ const EcommerceFooter1 = ({
   const t = useTranslations("footer");
 
   return (
-    <section className={cn("pt-8 pb-8 xl:pt-12", className)}>
+    <section className={cn("border-t border-gray-100 bg-white pt-10 pb-8 xl:pt-12", className)}>
       <div className="container mx-auto space-y-10 px-4">
         <div className="grid grid-cols-1 gap-x-16 gap-y-8 md:grid-cols-2 xl:grid-cols-5">
           <div>
@@ -43,10 +42,10 @@ const EcommerceFooter1 = ({
               <Link href="/">
                 <Image
                   width={150}
-                  height={150}
+                  height={60}
                   src="/logo.jpg"
-                  alt="Logo"
-                  className="object-contain"
+                  alt="Khuyot logo"
+                  className="h-10 w-auto object-contain"
                 />
               </Link>
             </div>
@@ -55,7 +54,7 @@ const EcommerceFooter1 = ({
         </div>
         <div className="flex flex-wrap items-center justify-between gap-4">
           <p className="text-muted-foreground max-md:text-xs">
-            Copyright © 2026 Store. {t("rights")}
+            Copyright © 2026 Khuyot. {t("rights")}
           </p>
           <div className="flex flex-wrap items-center gap-4">
             <div className="flex items-center gap-2">
@@ -64,7 +63,6 @@ const EcommerceFooter1 = ({
               <Image src="https://deifkwefumgah.cloudfront.net/shadcnblocks/block/ecommerce/payment-methods/amex.svg" alt="American Express" width={48} height={24} />
               <Image src="https://deifkwefumgah.cloudfront.net/shadcnblocks/block/ecommerce/payment-methods/paypal.svg" alt="PayPal" width={48} height={24} />
             </div>
-            <LocaleSwitcher />
           </div>
         </div>
       </div>

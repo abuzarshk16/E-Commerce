@@ -8,7 +8,7 @@ import { motion } from "motion/react";
 import api from "@/lib/api";
 import { Card, CardContent } from "@/components/base/card";
 import { CategoryGridSkeleton } from "@/components/widgets/skeletons";
-import { getLocalizedField } from "@/lib/locale";
+import { getLocalizedField, getStorefrontImageUrl } from "@/lib/locale";
 import type { Locale } from "@/lib/locale";
 
 interface Category {
@@ -79,7 +79,7 @@ export default function CategoriesPage() {
                 <Card className="overflow-hidden">
                   {cat.imageURL && (
                     <div className="relative aspect-square">
-                      <Image src={cat.imageURL} alt={getLocalizedField(cat, "name", locale)} fill className="object-cover" sizes="(max-width: 768px) 100vw, 33vw" />
+                      <Image src={getStorefrontImageUrl(cat.imageURL)} alt={getLocalizedField(cat, "name", locale)} fill className="object-cover" sizes="(max-width: 768px) 100vw, 33vw" />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                       <h2 className="absolute bottom-3 left-3 text-lg font-semibold text-white">{getLocalizedField(cat, "name", locale)}</h2>
                     </div>

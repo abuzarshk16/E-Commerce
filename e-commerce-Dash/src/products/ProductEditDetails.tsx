@@ -49,7 +49,7 @@ export const ProductEditDetails = () => {
                     source="price"
                     InputProps={{
                         startAdornment: (
-                            <InputAdornment position="start">{translate("pos.products.currency.eur")}</InputAdornment>
+                            <InputAdornment position="start">{translate("pos.products.currency.pkr")}</InputAdornment>
                         ),
                     }}
                     validate={req}

@@ -1,27 +1,34 @@
 /** Order routes: create order, list orders, admin status update + Stripe webhook */
-import { Router, Request, Response } from "express";
-import express from "express";
+import express, { Request, Response, Router } from "express";
+
 import { auth } from "../../common/middleware/auth.js";
 import { allowRoles } from "../../common/utils/allowRoles.js";
+import { orderCreationRateLimiter } from "../../common/utils/rateLimit.js";
 import { validateInput } from "../../common/utils/validate.js";
+
+import {
+  getAllOrders,
+  getMyOrders,
+  getOrderById,
+  createOrder,
+  updateOrderStatus,
+} from "./order.service.js";
 import {
   createOrderValidate,
   updateOrderStatusValidate,
 } from "./order.validate.js";
-import {
-  createOrder,
-  getMyOrders,
-  getOrderById,
-  getAllOrders,
-  updateOrderStatus,
-} from "./order.service.js";
 import { handleWebhook } from "./stripe.service.js";
-import { rateLimiter } from "../../common/utils/rateLimit.js";
 
 const router = Router();
 
 /** User routes */
-router.post("/", rateLimiter(60), auth, validateInput(createOrderValidate), createOrder);
+router.post(
+  "/",
+  auth,
+  orderCreationRateLimiter,
+  validateInput(createOrderValidate),
+  createOrder,
+);
 router.get("/mine", auth, getMyOrders);
 
 /** Admin routes — must be registered BEFORE /:id to avoid route conflict */

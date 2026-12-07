@@ -51,7 +51,7 @@ const ShoppingCart1 = () => {
   };
 
   const formatPrice = (price: number) => {
-    return new Intl.NumberFormat("en-US", {
+    return new Intl.NumberFormat("en-PK", {
       style: "currency",
       currency: currency,
     }).format(price);
@@ -91,7 +91,7 @@ const ShoppingCart1 = () => {
                 <AspectRatio ratio={1} className="overflow-hidden rounded-md">
                   <Image
                     src={item.image}
-                    alt={getLocalizedField(item, "name", locale as "en" | "fr" | "ar") || item.name}
+                    alt={getLocalizedField(item, "name", "en") || item.name}
                     fill
                     className="object-cover"
                     sizes="80px"
@@ -101,7 +101,7 @@ const ShoppingCart1 = () => {
 
               <div className="min-w-0 flex-1">
                 <Link href={`/products/${item.productId || item._id}`} className="hover:underline">
-                  <h3 className="truncate font-medium">{getLocalizedField(item, "name", locale as "en" | "fr" | "ar") || item.name}</h3>
+                  <h3 className="truncate font-medium">{getLocalizedField(item, "name", "en") || item.name}</h3>
                 </Link>
                 <p className="mt-1 text-sm text-muted-foreground">
                   {formatPrice(item.price)} {t("each")}

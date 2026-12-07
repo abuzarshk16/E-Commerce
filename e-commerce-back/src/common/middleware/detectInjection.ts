@@ -4,13 +4,13 @@ import logger from "./logger.js";
 import { getClient } from "../../database/redis.connection.js";
 
 /**
- * @desc Returns the current date/time formatted as ISO-like string in Africa/Cairo timezone
+ * @desc Returns the current date/time formatted as ISO-like string in Asia/Karachi timezone
  * @returns {string} Timestamp string in YYYY-MM-DDTHH:mm:ss format
  */
-const getEgyptTime = (): string => {
+const getPakistanTime = (): string => {
   const now = new Date();
-  const egyptTime = new Intl.DateTimeFormat("en-US", {
-    timeZone: "Africa/Cairo",
+  const pakistanTime = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Karachi",
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
@@ -19,7 +19,7 @@ const getEgyptTime = (): string => {
     second: "2-digit",
     hour12: false,
   }).format(now);
-  const [month, day, year, hour, minute, second] = egyptTime.split(/[/, :]/);
+  const [month, day, year, hour, minute, second] = pakistanTime.split(/[/, :]/);
   return `${year}-${month}-${day}T${hour}:${minute}:${second}`;
 };
 
@@ -55,8 +55,8 @@ const detectInjection = (value: string, helpers: Joi.CustomHelpers): string => {
     const ipAddress =
       (helpers as any)?.context?.ipAddress || "unknown";
     const logMessage = {
-      timestamp: getEgyptTime(),
-      timeZone: "Africa/Cairo",
+      timestamp: getPakistanTime(),
+      timeZone: "Asia/Karachi",
       ipAddress,
       type: "SECURITY_ALERT" as const,
       potentialInjection: value,

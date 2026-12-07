@@ -62,8 +62,6 @@ const SubcategoryEditForm = () => {
     const [del] = useDelete();
 
     const [enName, setEnName] = React.useState('');
-    const [arName, setArName] = React.useState('');
-    const [frName, setFrName] = React.useState('');
     const [categoryIds, setCategoryIds] = React.useState<string[]>([]);
     const [isActive, setIsActive] = React.useState(true);
     const [saving, setSaving] = React.useState(false);
@@ -78,8 +76,6 @@ const SubcategoryEditForm = () => {
     React.useEffect(() => {
         if (!record) return;
         setEnName(record.en_name || '');
-        setArName(record.ar_name || '');
-        setFrName(record.fr_name || '');
         setIsActive(record.isActive ?? true);
     }, [record]);
 
@@ -102,7 +98,7 @@ const SubcategoryEditForm = () => {
         const toDelete = existingIds.filter((e) => !categoryIds.includes(e.cid));
 
         try {
-            await update('subcategories', { id: record.id, data: { en_name: enName, ar_name: arName || null, fr_name: frName || null, isActive } });
+            await update('subcategories', { id: record.id, data: { en_name: enName, isActive } });
 
             const siblingIds = (siblings || []).map((s: any) => s.id).filter((id: string) => id !== record.id);
             if (siblingIds.length > 0) {
@@ -110,7 +106,7 @@ const SubcategoryEditForm = () => {
             }
 
             for (const cid of toCreate) {
-                await create('subcategories', { data: { en_name: enName, ar_name: arName || null, fr_name: frName || null, categoryId: cid, isActive } });
+                await create('subcategories', { data: { en_name: enName, categoryId: cid, isActive } });
             }
             for (const item of toDelete) {
                 await del('subcategories', { id: item.id });
@@ -127,8 +123,6 @@ const SubcategoryEditForm = () => {
     return (
         <>
             <TextInput source="en_name" validate={required()} fullWidth onChange={(e: any) => setEnName(e.target.value)} />
-            <TextInput source="ar_name" fullWidth onChange={(e: any) => setArName(e.target.value)} />
-            <TextInput source="fr_name" fullWidth onChange={(e: any) => setFrName(e.target.value)} />
             <CategoryCheckboxGroup value={categoryIds} onChange={setCategoryIds} />
             <FormControlLabel
                 control={<Checkbox checked={isActive} onChange={(_, c) => setIsActive(c)} />}

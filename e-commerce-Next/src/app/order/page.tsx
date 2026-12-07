@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { useTranslations } from "next-intl";
 import api from "@/lib/api";
+import { getStorefrontImageUrl } from "@/lib/locale";
 import { User } from "@/contexts/UserContext";
 
 import { Button } from "@/components/base/button";
@@ -71,9 +72,20 @@ function OrderInner() {
 
 function mapApiOrder(data: any) {
   const getImage = (p: any): string => {
-    if (typeof p.imageURLs === 'string') { try { const parsed = JSON.parse(p.imageURLs); return Array.isArray(parsed) ? (parsed[0] || "") : ""; } catch {} }
-    if (Array.isArray(p.imageURLs)) return p.imageURLs[0] || "";
-    return p.images?.[0] || "";
+    let image = "";
+    if (typeof p.imageURLs === "string") {
+      try {
+        const parsed = JSON.parse(p.imageURLs);
+        image = Array.isArray(parsed) ? parsed[0] || "" : "";
+      } catch {
+        image = "";
+      }
+    } else if (Array.isArray(p.imageURLs)) {
+      image = p.imageURLs[0] || "";
+    } else {
+      image = p.images?.[0] || "";
+    }
+    return getStorefrontImageUrl(image);
   };
   const items = (data.items || data.products || []).map((item: any) => ({
     _id: String(item.productId || item.product_id || item._id),
@@ -86,10 +98,10 @@ function mapApiOrder(data: any) {
   return {
     orderNumber: `ORD-${data._id || data.orderId || data.id || Date.now()}`,
     orderDate: data.createdAt
-      ? new Date(data.createdAt).toLocaleDateString("en-US", {
+      ? new Date(data.createdAt).toLocaleDateString("en-PK", {
           year: "numeric", month: "long", day: "numeric",
         })
-      : new Date().toLocaleDateString("en-US", {
+      : new Date().toLocaleDateString("en-PK", {
           year: "numeric", month: "long", day: "numeric",
         }),
     status: data.orderStatus || data.status || "confirmed",

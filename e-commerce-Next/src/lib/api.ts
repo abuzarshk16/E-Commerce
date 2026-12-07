@@ -1,7 +1,9 @@
 import axios from "axios";
 import Cookies from "js-cookie";
 
-const BASE = "http://localhost:3007/v1";
+export const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:3007/v1";
+const BASE = API_BASE_URL;
 
 let _role: string | null = null;
 let _token: string | null = null;

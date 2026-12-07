@@ -14,6 +14,7 @@ interface Env {
   accessToken: string | undefined;
   refreshToken: string | undefined;
   verifySignature: string | undefined;
+  sessionSecret: string | undefined;
   GOOGLE_CLIENT_ID: string | undefined;
   GOOGLE_CLIENT_SECRET: string | undefined;
   CLOUDINARY_NAME: string | undefined;
@@ -42,6 +43,7 @@ const signatureUser = process.env.SIGNATURE_USER;
 const accessToken = process.env.ACCESS_TOKEN;
 const refreshToken = process.env.REFRESH_TOKEN;
 const verifySignature = process.env.VERIFY_SIGNATURE_MY;
+const sessionSecret = process.env.SESSION_SECRET;
 const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
 const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET;
 const CLOUDINARY_NAME = process.env.CLOUDINARY_NAME;
@@ -55,9 +57,10 @@ const SHIPPING_COST_VALUE = process.env.SHIPPING_COST_VALUE;
 const Publishable_key_Stripe = process.env.Publishable_key_Stripe;
 const Secret_key_Stripe = process.env.Secret_key_Stripe;
 const STRIPE_WEBHOOK_SECRET = process.env.STRIPE_WEBHOOK_SECRET;
-const CURRENCY = process.env.CURRENCY || "EGP";
-const Image_TYPE = process.env.Image_TYPE || "CLOUDINARY";
-const SERVER = process.env.SERVER || "";
+const CURRENCY = process.env.CURRENCY || "PKR";
+const Image_TYPE = process.env.Image_TYPE || "LOCAL";
+const SERVER =
+  process.env.SERVER || `http://localhost:${process.env.PORT || "3007"}`;
 
 /** Aggregated environment variables object containing all app configuration */
 export const env: Env = {
@@ -72,6 +75,7 @@ export const env: Env = {
   refreshToken,
   MONGODB_URI,
   verifySignature,
+  sessionSecret,
   GOOGLE_CLIENT_ID,
   GOOGLE_CLIENT_SECRET,
   CLOUDINARY_NAME,

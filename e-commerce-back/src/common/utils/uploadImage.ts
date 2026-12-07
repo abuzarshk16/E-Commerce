@@ -2,12 +2,10 @@ import { v2 as cloudinary } from "cloudinary";
 import { v4 as uuidv4 } from "uuid";
 import fs from "fs";
 import path from "path";
-import { fileURLToPath } from "url";
 import { env } from "../../../config/env.service.js";
 import { verifyFileType } from "./validateImage.js";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const UPLOADS_DIR = path.resolve(__dirname, "../../../uploads");
+const UPLOADS_DIR = path.resolve(process.cwd(), "uploads");
 
 const isCloudinary = (): boolean => env.Image_TYPE === "CLOUDINARY";
 

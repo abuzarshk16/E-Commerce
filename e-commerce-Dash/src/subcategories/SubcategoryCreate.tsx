@@ -54,8 +54,6 @@ const SubcategoryCreate = () => {
     const [create] = useCreate();
     const [saving, setSaving] = React.useState(false);
     const [enName, setEnName] = React.useState('');
-    const [arName, setArName] = React.useState('');
-    const [frName, setFrName] = React.useState('');
     const [categoryIds, setCategoryIds] = React.useState<string[]>([]);
 
     const handleSave = async () => {
@@ -67,7 +65,7 @@ const SubcategoryCreate = () => {
         for (const cid of categoryIds) {
             try {
                 await create('subcategories', {
-                    data: { en_name: enName, ar_name: arName, fr_name: frName, categoryId: cid },
+                    data: { en_name: enName, categoryId: cid },
                 });
                 successCount++;
             } catch {
@@ -79,8 +77,6 @@ const SubcategoryCreate = () => {
         if (successCount > 0) {
             notify(translate("pos.subcategories.notification.created"), { type: 'success' });
             setEnName('');
-            setArName('');
-            setFrName('');
             setCategoryIds([]);
         }
     };
@@ -89,8 +85,6 @@ const SubcategoryCreate = () => {
         <Create redirect={false}>
             <SimpleForm toolbar={false}>
                 <TextInput source="en_name" validate={required()} fullWidth onChange={(e: any) => setEnName(e.target.value)} />
-                <TextInput source="ar_name" fullWidth onChange={(e: any) => setArName(e.target.value)} />
-                <TextInput source="fr_name" fullWidth onChange={(e: any) => setFrName(e.target.value)} />
                 <CategoryCheckboxGroup value={categoryIds} onChange={setCategoryIds} />
                 <Box sx={{ display: 'flex', gap: 2, mt: 2 }}>
                     <Button variant="contained" onClick={handleSave} disabled={saving}>

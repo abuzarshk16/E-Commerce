@@ -116,7 +116,7 @@ export const CART_ITEMS: CartItem[] = [
       "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/ecommerce/clothes/stylish-maroon-sneaker.png",
     price: {
       regular: 354.0,
-      currency: "USD",
+      currency: "PKR",
     },
     quantity: 1,
     details: [
@@ -138,7 +138,7 @@ export const CART_ITEMS: CartItem[] = [
       "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/ecommerce/clothes/bicolor-crewneck-sweatshirt-with-embroidered-logo.png",
     price: {
       regular: 499.0,
-      currency: "USD",
+      currency: "PKR",
     },
     quantity: 1,
     details: [
@@ -160,7 +160,7 @@ export const CART_ITEMS: CartItem[] = [
       "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/ecommerce/clothes/maroon-leather-handbag.png",
     price: {
       regular: 245.0,
-      currency: "USD",
+      currency: "PKR",
     },
     quantity: 1,
     details: [

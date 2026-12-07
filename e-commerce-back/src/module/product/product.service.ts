@@ -22,6 +22,7 @@ export const createProduct = async (req: Request, res: Response): Promise<void> 
       variants,
       colorImages,
       subcategoryId,
+      isFeatured,
     } = req.body;
     const userId = req.user?._id;
 
@@ -87,6 +88,7 @@ export const createProduct = async (req: Request, res: Response): Promise<void> 
       variants: variants ? JSON.stringify((typeof variants === "string" ? JSON.parse(variants) : variants).map((v: any) => ({ color: v.color, size: v.size, stock: v.stock }))) : null,
       subcategoryId: subcategoryId,
       addedByEmail: admin.email,
+      isFeatured: isFeatured !== undefined ? isFeatured : true,
       isActive: true,
     });
 
@@ -112,6 +114,7 @@ export const updateProduct = async (req: Request, res: Response): Promise<void> 
       variants,
       colorImages,
       subcategoryId,
+      isFeatured,
       imageURLs,
       addedByEmail,
     } = req.body;
@@ -137,6 +140,7 @@ export const updateProduct = async (req: Request, res: Response): Promise<void> 
     if (fr_description !== undefined) product.fr_description = fr_description || null;
     if (price !== undefined) product.price = Number(price);
     if (discount !== undefined) product.discount = Number(discount);
+    if (isFeatured !== undefined) product.isFeatured = isFeatured;
     if (variants !== undefined) product.variants = variants ? JSON.stringify((typeof variants === "string" ? JSON.parse(variants) : variants).map((v: any) => ({ color: v.color, size: v.size, stock: v.stock }))) : null;
     if (colorImages !== undefined) {
       const arr = Array.isArray(colorImages) ? colorImages : JSON.parse(colorImages);
@@ -165,15 +169,24 @@ export const updateProduct = async (req: Request, res: Response): Promise<void> 
 
     const files = req.files as Express.Multer.File[] | undefined;
 
+    const oldImageURLs: string[] = product.imageURLs
+      ? JSON.parse(product.imageURLs)
+      : [];
+    let removedImageURLs: string[] = [];
+    const retainedImageURLs: string[] =
+      imageURLs !== undefined
+        ? typeof imageURLs === "string"
+          ? JSON.parse(imageURLs)
+          : imageURLs
+        : oldImageURLs;
+
     if (files && files.length > 0) {
       try {
-        if (product.imageURLs) {
-          const oldUrls: string[] = JSON.parse(product.imageURLs);
-          await deleteImagesByUrls(oldUrls, "products");
-        }
         const results = await uploadImages(files, "products");
         const uploadedUrls = results.map((r) => r.url);
-        product.imageURLs = JSON.stringify(uploadedUrls);
+        const nextImageURLs = [...retainedImageURLs, ...uploadedUrls];
+        removedImageURLs = oldImageURLs.filter((url) => !nextImageURLs.includes(url));
+        product.imageURLs = JSON.stringify(nextImageURLs);
 
         if (colorImages !== undefined) {
           const arr = Array.isArray(colorImages) ? colorImages : JSON.parse(colorImages);
@@ -195,10 +208,14 @@ export const updateProduct = async (req: Request, res: Response): Promise<void> 
         return;
       }
     } else if (imageURLs !== undefined) {
-      product.imageURLs = imageURLs;
+      const nextImageURLs =
+        typeof imageURLs === "string" ? JSON.parse(imageURLs) : imageURLs;
+      removedImageURLs = oldImageURLs.filter((url) => !nextImageURLs.includes(url));
+      product.imageURLs = JSON.stringify(nextImageURLs);
     }
 
     await product.save();
+    await deleteImagesByUrls(removedImageURLs, "products");
     res.status(200).json({ message: "Product updated", data: { ...product.toJSON(), currency: env.CURRENCY } });
   } catch (error: any) {
     console.error("Update product error:", error?.message);
@@ -257,6 +274,26 @@ export const getActiveProducts = async (req: Request, res: Response): Promise<vo
     });
   } catch (error: any) {
     console.error("Get active products error:", error?.message);
+    handleError(error, res);
+  }
+};
+
+export const getFeaturedProducts = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const { where, order, offset, limit, page } = buildQuery({
+      reqQuery: req.query,
+      extraWhere: { isActive: true, isFeatured: { $ne: false } },
+    });
+    const [products, count] = await Promise.all([
+      productModel.find(where).sort(order).skip(offset).limit(limit),
+      productModel.countDocuments(where),
+    ]);
+    res.status(200).json({
+      message: "Featured products",
+      data: { products, total: count, page, limit, currency: env.CURRENCY },
+    });
+  } catch (error: any) {
+    console.error("Get featured products error:", error?.message);
     handleError(error, res);
   }
 };

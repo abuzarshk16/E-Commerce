@@ -27,6 +27,7 @@ export interface Product {
     variants?: string;
     subcategoryId: string;
     addedByEmail: string;
+    isFeatured: boolean;
     isActive: boolean;
     createdAt: string;
     updatedAt: string;

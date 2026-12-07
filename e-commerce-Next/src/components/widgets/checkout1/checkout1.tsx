@@ -60,7 +60,7 @@ const Checkout1 = ({ cartItems: propCartItems, className }: Checkout1Props) => {
       price: {
         regular: item.originalPrice ?? item.price,
         sale: item.originalPrice ? item.price : undefined,
-        currency: "USD",
+        currency: "PKR",
       },
       quantity: item.quantity,
       details: item.details || [],
@@ -76,6 +76,9 @@ const Checkout1 = ({ cartItems: propCartItems, className }: Checkout1Props) => {
   const form = useForm({
     resolver: zodResolver(checkoutFormSchema),
     defaultValues: {
+      address: {
+        country: "Pakistan",
+      },
       payment: {
         method: PAYMENT_METHODS.creditCard,
       },

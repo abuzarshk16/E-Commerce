@@ -14,7 +14,7 @@ export const createCheckoutSession = async (
     const session = await stripe.checkout.sessions.create({
       line_items: items.map((item) => ({
         price_data: {
-          currency: env.CURRENCY?.toLowerCase() || "egp",
+          currency: env.CURRENCY?.toLowerCase() || "pkr",
           product_data: { name: item.en_name },
           unit_amount: Math.round(item.price * 100),
         },
@@ -23,7 +23,7 @@ export const createCheckoutSession = async (
       mode: "payment",
       metadata: { orderId: String(orderId) },
       shipping_address_collection: {
-        allowed_countries: ["US", "EG", "SA", "AE"],
+        allowed_countries: ["PK"],
       },
       success_url: `${env.base_url}/complete?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${env.base_url}/cancel`,

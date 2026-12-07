@@ -122,7 +122,7 @@ export const generateAccessToken = (
   const signature = getSignature(role);
   if (!signature) return undefined;
   return jwt.sign({ _id: userSearch._id }, signature, {
-    expiresIn: env.accessToken as any,
+    expiresIn: "1h",
   });
 };
 
@@ -138,6 +138,6 @@ export const generateRefreshToken = (
   const signature = getSignature(role);
   if (!signature) return undefined;
   return jwt.sign({ _id: userSearch._id }, signature + "_refresh", {
-    expiresIn: env.refreshToken as any,
+    expiresIn: "30d",
   });
 };

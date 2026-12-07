@@ -15,6 +15,7 @@ const MonthlyRevenue = (props: Props) => {
         <CardWithIcon
             to="/orders"
             icon={DollarIcon}
+            tone="revenue"
             title={translate('pos.dashboard.monthly_revenue')}
             subtitle={value}
         />

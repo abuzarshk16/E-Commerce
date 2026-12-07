@@ -14,6 +14,6 @@ export const updateCategoryValidate = Joi.object({
   en_name: Joi.string().optional().custom(detectInjection),
   ar_name: Joi.string().optional().custom(detectInjection).allow(""),
   fr_name: Joi.string().optional().custom(detectInjection).allow(""),
-  imageURL: Joi.string().optional().custom(detectInjection),
+  imageURL: Joi.string().optional().allow("").custom(detectInjection),
   addedByEmail: Joi.string().email().optional().custom(detectInjection),
 });

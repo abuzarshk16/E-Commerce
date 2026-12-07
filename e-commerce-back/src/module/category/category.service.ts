@@ -197,13 +197,12 @@ export const updateCategory = async (req: Request, res: Response): Promise<void>
       category.addedByEmail = addedByEmail;
     }
 
+    let replacedImageURL: string | null = null;
     if (req.file) {
       try {
         console.log("Uploading file:", req.file.originalname, req.file.mimetype, req.file.size);
-        if (category.imageURL) {
-          await deleteImageByUrl(category.imageURL, "categories");
-        }
         const result = await uploadImage(req.file, "categories");
+        replacedImageURL = category.imageURL || null;
         category.imageURL = result.url;
         console.log("Upload successful:", category.imageURL);
       } catch (err: any) {
@@ -212,12 +211,16 @@ export const updateCategory = async (req: Request, res: Response): Promise<void>
         return;
       }
     } else if (imageURL !== undefined) {
-      category.imageURL = imageURL;
+      if (category.imageURL && category.imageURL !== imageURL) replacedImageURL = category.imageURL;
+      category.imageURL = imageURL || null;
     } else {
       console.warn("No file received in updateCategory");
     }
 
     await category.save();
+    if (replacedImageURL) {
+      await deleteImageByUrl(replacedImageURL, "categories");
+    }
     res.status(200).json({ message: "Category updated", data: category });
   } catch (error: any) {
     console.error("Update category error:", error?.message);

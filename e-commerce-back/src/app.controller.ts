@@ -1,5 +1,6 @@
 /** Express app setup: middleware, routes, and global error handler. */
 import express, { Request, Response, NextFunction } from "express";
+import path from "path";
 import cors from "cors";
 import { env } from "../config/env.service.js";
 import authRouter from "./module/auth/auth.controller.js";
@@ -10,6 +11,7 @@ import { v2 as cloudinary } from "cloudinary";
 import wishlistRouter from "./module/wishlist/wishlist.controller.js";
 import cartRouter from "./module/cart/cart.controller.js";
 import categoryRouter from "./module/category/category.controller.js";
+import bannerRouter from "./module/banner/banner.controller.js";
 import subcategoryRouter from "./module/subcategory/subcategory.controller.js";
 import productRouter from "./module/product/product.controller.js";
 import securityRouter from "./module/security/security.controller.js";
@@ -23,6 +25,11 @@ import { blocklistMiddleware } from "./common/middleware/blocklist.js";
 
 /** Initializes the Express application with middleware and route registrations */
 const app = express();
+const sessionSecret = env.sessionSecret;
+
+if (!sessionSecret) {
+  throw new Error("SESSION_SECRET must be set in config/.env");
+}
 
 app.use(
   cors({
@@ -32,7 +39,7 @@ app.use(
   }),
 );
 
-app.use(session({ secret: "cats", resave: false, saveUninitialized: false }));
+app.use(session({ secret: sessionSecret, resave: false, saveUninitialized: false }));
 app.use(passport.initialize());
 app.use(passport.session());
 
@@ -48,7 +55,7 @@ app.use((req, res, next) => {
 });
 
 app.use(express.urlencoded({ extended: true, limit: "10mb" }));
-app.use("/uploads", express.static("uploads"));
+app.use("/uploads", express.static(path.resolve(process.cwd(), "uploads")));
 
 app.use(blocklistMiddleware);
 
@@ -61,6 +68,7 @@ cloudinary.config({
 app.use("/v1/auth", authRouter);
 app.use("/v1/user", userRouter);
 app.use("/v1/category", categoryRouter);
+app.use("/v1/banner", bannerRouter);
 app.use("/v1/subcategory", subcategoryRouter);
 app.use("/v1/wishlist", wishlistRouter);
 app.use("/v1/cart", cartRouter);

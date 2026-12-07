@@ -62,12 +62,12 @@ const OrderDetails = () => {
                         </Grid>
                         <Grid size={{ xs: 6 }}>
                             <Labeled label="Total">
-                                <NumberField source="totalAmount" options={{ style: 'currency', currency: 'EGP' }} />
+                                <NumberField source="totalAmount" options={{ style: 'currency', currency: 'PKR' }} />
                             </Labeled>
                         </Grid>
                         <Grid size={{ xs: 6 }}>
                             <Labeled label="Shipping Cost">
-                                <NumberField source="shippingCost" options={{ style: 'currency', currency: 'EGP' }} />
+                                <NumberField source="shippingCost" options={{ style: 'currency', currency: 'PKR' }} />
                             </Labeled>
                         </Grid>
                     </Grid>
@@ -98,7 +98,7 @@ const OrderDetails = () => {
                                     {item.color} / {item.size} x {item.quantity}
                                 </Typography>
                             </Box>
-                            <Typography>EGP {item.price}</Typography>
+                            <Typography>PKR {item.price}</Typography>
                         </Box>
                     ))}
                 </CardContent>

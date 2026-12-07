@@ -84,7 +84,7 @@ export const PRODUCT_DETAILS: Product = {
     { src: "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/ecommerce/accessories/Stylish-Modern-Look-2.png", alt: "" },
     { src: "https://deifkwefumgah.cloudfront.net/shadcnblocks/block/ecommerce/accessories/Fashionable-Pose-2.png", alt: "" },
   ],
-  price: { regular: 499.0, sale: 389.0, currency: "USD" },
+  price: { regular: 499.0, sale: 389.0, currency: "PKR" },
   variant: { color: "light-brown", size: "size-1" },
   hinges: {
     color: {

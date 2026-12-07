@@ -32,7 +32,7 @@ export const PendingOrder = (props: Props) => {
                     </Avatar>
                 </ListItemAvatar>
                 <ListItemText
-                    primary={new Date(order.createdAt).toLocaleString('en-GB')}
+                    primary={new Date(order.createdAt).toLocaleString('en-PK')}
                     secondary={`${itemsCount} item(s)`}
                 />
                 <Box
@@ -42,7 +42,7 @@ export const PendingOrder = (props: Props) => {
                         color: 'text.primary',
                     }}
                 >
-                    EGP {order.totalAmount}
+                    PKR {order.totalAmount}
                 </Box>
             </ListItemButton>
         </ListItem>

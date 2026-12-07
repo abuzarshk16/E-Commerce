@@ -5,6 +5,7 @@ const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3007/v1';
 
 const resourcePath: Record<string, string> = {
   categories: 'category/admin',
+  banners: 'banner/admin',
   subcategories: 'subcategory/admin',
   products: 'products/admin',
   orders: 'order/admin',
@@ -13,10 +14,102 @@ const resourcePath: Record<string, string> = {
 
 const getPath = (resource: string) => resourcePath[resource] || resource;
 
-const toId = (record: any) => {
+const getImageURLs = (value: unknown): string[] => {
+  if (Array.isArray(value)) return value.filter((url): url is string => typeof url === "string");
+  if (typeof value !== "string" || !value) return [];
+  try {
+    const parsed: unknown = JSON.parse(value);
+    return Array.isArray(parsed)
+      ? parsed.filter((url): url is string => typeof url === "string")
+      : [];
+  } catch {
+    return [value];
+  }
+};
+
+const isFile = (value: unknown): value is File =>
+  typeof File !== "undefined" && value instanceof File;
+
+const imageInputItems = (value: unknown): any[] =>
+  Array.isArray(value) ? value : value && typeof value === "object" ? [value] : [];
+
+const getRawFiles = (value: unknown): File[] =>
+  imageInputItems(value)
+    .map(item => (isFile(item) ? item : item?.rawFile))
+    .filter(isFile);
+
+const toId = (record: any, resource: string) => {
   if (!record) return record;
   const { _id, ...rest } = record;
-  return { id: _id || record.id, ...rest };
+  const result = { id: _id || record.id, ...rest };
+  if (resource === "products") {
+    result.images = getImageURLs(record.imageURLs).map((src, index) => ({
+      src,
+      title: `Product image ${index + 1}`,
+    }));
+  }
+  if (resource === "categories" || resource === "banners") {
+    result.image = record.imageURL
+      ? { src: record.imageURL, title: record.en_name || record.name || "Image" }
+      : null;
+  }
+  return result;
+};
+
+const prepareWriteData = (resource: string, data: any) => {
+  const prepared = { ...data };
+  const uploadFiles: { field: string; file: File }[] = [];
+
+  if (resource === "products" && Object.prototype.hasOwnProperty.call(data, "images")) {
+    const items = imageInputItems(data.images);
+    uploadFiles.push(
+      ...getRawFiles(data.images).map(file => ({ field: "images", file })),
+    );
+    prepared.imageURLs = JSON.stringify(
+      items
+        .filter(item => !getRawFiles(item).length && typeof item?.src === "string")
+        .map(item => item.src as string),
+    );
+    delete prepared.images;
+  }
+
+  if (
+    (resource === "categories" || resource === "banners") &&
+    Object.prototype.hasOwnProperty.call(data, "image")
+  ) {
+    const items = imageInputItems(data.image);
+    uploadFiles.push(
+      ...getRawFiles(data.image).map(file => ({ field: "image", file })),
+    );
+    if (!uploadFiles.some(upload => upload.field === "image")) {
+      prepared.imageURL = typeof items[0]?.src === "string" ? items[0].src : "";
+    } else {
+      delete prepared.imageURL;
+    }
+    delete prepared.image;
+  }
+
+  return { prepared, uploadFiles };
+};
+
+const createBody = (resource: string, data: any) => {
+  const { prepared, uploadFiles } = prepareWriteData(resource, data);
+  if (uploadFiles.length === 0) {
+    return {
+      body: JSON.stringify(prepared),
+      headers: { ...getAuthHeaders(), "Content-Type": "application/json" },
+    };
+  }
+
+  const body = new FormData();
+  for (const [key, value] of Object.entries(prepared)) {
+    if (value === undefined || value === null) continue;
+    body.append(key, Array.isArray(value) ? JSON.stringify(value) : String(value));
+  }
+  for (const { field, file } of uploadFiles) {
+    body.append(field, file, file.name);
+  }
+  return { body, headers: getAuthHeaders() };
 };
 
 const handleRes = async (res: Response) => {
@@ -60,13 +153,13 @@ const createProvider = (): DataProvider => ({
     const url = `${API_URL}/${getPath(resource)}?${qs}`;
     const json = await handleRes(await fetchWithRefresh(url));
     const { records, total } = extractList(json.data, resource);
-    return { data: records.map(toId), total };
+    return { data: records.map((record: any) => toId(record, resource)), total };
   },
 
   getOne: async (resource, params) => {
     const url = `${API_URL}/${getPath(resource)}/${params.id}`;
     const json = await handleRes(await fetchWithRefresh(url));
-    return { data: toId(json.data) };
+    return { data: toId(json.data, resource) };
   },
 
   getMany: async (resource, params) => {
@@ -75,7 +168,7 @@ const createProvider = (): DataProvider => ({
         fetchWithRefresh(`${API_URL}/${getPath(resource)}/${id}`).then(handleRes)
       )
     );
-    return { data: results.map(r => toId(r.data)) };
+    return { data: results.map(r => toId(r.data, resource)) };
   },
 
   getManyReference: async (resource, params) => {
@@ -89,68 +182,27 @@ const createProvider = (): DataProvider => ({
     const url = `${API_URL}/${getPath(resource)}?${qs}`;
     const json = await handleRes(await fetchWithRefresh(url));
     const { records, total } = extractList(json.data, resource);
-    return { data: records.map(toId), total };
+    return { data: records.map((record: any) => toId(record, resource)), total };
   },
 
   create: async (resource, params) => {
-    const isUpload = Object.values(params.data).some(v => v instanceof File || v instanceof Blob);
-    let body: FormData | string;
-    const headers: Record<string, string> = { ...getAuthHeaders() };
-
-    if (isUpload) {
-      const fd = new FormData();
-      for (const [k, v] of Object.entries(params.data)) {
-        if (v instanceof File || v instanceof Blob) {
-          fd.append(k, v);
-        } else if (Array.isArray(v)) {
-          fd.append(k, JSON.stringify(v));
-        } else if (v !== undefined && v !== null) {
-          fd.append(k, String(v));
-        }
-      }
-      body = fd;
-    } else {
-      headers['Content-Type'] = 'application/json';
-      body = JSON.stringify(params.data);
-    }
-
+    const { body, headers } = createBody(resource, params.data);
     const url = `${API_URL}/${getPath(resource)}`;
     const json = await handleRes(
       await fetchWithRefresh(url, { method: 'POST', headers, body })
     );
-    return { data: toId(json.data) };
+    return { data: toId(json.data, resource) };
   },
 
   update: async (resource, params) => {
-    const isUpload = Object.values(params.data).some(v => v instanceof File || v instanceof Blob);
-    let body: FormData | string;
-    const headers: Record<string, string> = { ...getAuthHeaders() };
-
-    if (isUpload) {
-      const fd = new FormData();
-      for (const [k, v] of Object.entries(params.data)) {
-        if (k === 'id') continue;
-        if (v instanceof File || v instanceof Blob) {
-          fd.append(k, v);
-        } else if (Array.isArray(v)) {
-          fd.append(k, JSON.stringify(v));
-        } else if (v !== undefined && v !== null) {
-          fd.append(k, String(v));
-        }
-      }
-      body = fd;
-    } else {
-      headers['Content-Type'] = 'application/json';
-      const { id, ...rest } = params.data;
-      body = JSON.stringify(rest);
-    }
-
+    const { id, ...data } = params.data;
+    const { body, headers } = createBody(resource, data);
     const method = resource === 'orders' ? 'PATCH' : 'PUT';
     const url = `${API_URL}/${getPath(resource)}/${params.id}`;
     const json = await handleRes(
       await fetchWithRefresh(url, { method, headers, body })
     );
-    return { data: toId(json.data) };
+    return { data: toId(json.data, resource) };
   },
 
   delete: async (resource, params) => {

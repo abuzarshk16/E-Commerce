@@ -24,8 +24,9 @@
     "welcome": "Welcome to Our Store",
     "subtitle": "Discover the latest trends and exclusive deals",
     "shopNow": "Shop Now",
-    "categories": "Categories",
+    "categories": "Shop collections",
     "featured": "Featured Products",
+    "noFeaturedProducts": "No featured products yet.",
     "viewAll": "View All",
     "newArrivals": "New Arrivals",
     "shopCategory": "Shop {name}",
@@ -46,6 +47,7 @@
     "maxPrice": "Max price",
     "filter": "Filter",
     "noProducts": "No products found.",
+    "loadFailed": "Products could not be loaded. Please try again later.",
     "previous": "Previous",
     "next": "Next",
     "pageOf": "Page {page} of {totalPages}"

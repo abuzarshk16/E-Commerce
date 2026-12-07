@@ -32,6 +32,23 @@ const colorImageSchema = Joi.object({
   imageURL: Joi.string().optional().allow(""),
 });
 
+const jsonArray = (itemSchema: Joi.Schema) =>
+  Joi.alternatives().try(
+    Joi.array().items(itemSchema),
+    Joi.string().custom((value, helpers) => {
+      try {
+        const parsed = JSON.parse(value);
+        if (Array.isArray(parsed)) {
+          const { error } = Joi.array().items(itemSchema).validate(parsed);
+          if (!error) return value;
+        }
+      } catch {
+        return helpers.error("any.invalid");
+      }
+      return helpers.error("any.invalid");
+    }),
+  );
+
 /** Validation schema for creating a product */
 export const createProductValidate = Joi.object({
   en_name: Joi.string().required().custom(detectInjection),
@@ -43,8 +60,9 @@ export const createProductValidate = Joi.object({
   price: Joi.number().min(1).required().custom(detectInjection),
   discount: Joi.number().min(0).max(100).optional().custom(detectInjection),
   subcategoryId: Joi.string().required().custom(detectInjection),
-  variants: Joi.array().items(variantSchema).min(1).required(),
-  colorImages: Joi.array().items(colorImageSchema).optional(),
+  variants: jsonArray(variantSchema).optional().allow(null),
+  colorImages: jsonArray(colorImageSchema).optional().allow(null),
+  isFeatured: Joi.boolean().optional(),
 });
 
 /** Validation schema for updating a product */
@@ -60,6 +78,7 @@ export const updateProductValidate = Joi.object({
   subcategoryId: Joi.string().optional().custom(detectInjection),
   imageURLs: Joi.string().optional().custom(detectInjection),
   addedByEmail: Joi.string().email().optional().custom(detectInjection),
-  variants: Joi.array().items(variantSchema).min(1).optional(),
-  colorImages: Joi.array().items(colorImageSchema).optional(),
+  variants: jsonArray(variantSchema).optional().allow(null),
+  colorImages: jsonArray(colorImageSchema).optional().allow(null),
+  isFeatured: Joi.boolean().optional(),
 });

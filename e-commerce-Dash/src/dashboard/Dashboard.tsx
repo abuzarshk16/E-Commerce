@@ -11,7 +11,6 @@ import {
 import { motion } from 'motion/react';
 import { subDays, startOfDay } from 'date-fns';
 
-import Welcome from './Welcome';
 import MonthlyRevenue from './MonthlyRevenue';
 import NbNewOrders from './NbNewOrders';
 import PendingOrders from './PendingOrders';
@@ -74,9 +73,9 @@ const Dashboard = () => {
             );
         return {
             recentOrders: orders,
-            revenue: aggregations.revenue.toLocaleString(undefined, {
+            revenue: aggregations.revenue.toLocaleString('en-PK', {
                 style: 'currency',
-                currency: 'EGP',
+                currency: 'PKR',
                 minimumFractionDigits: 0,
                 maximumFractionDigits: 0,
             }),
@@ -134,9 +133,6 @@ const Dashboard = () => {
     return ordersLoading ? <LoadingSkeleton /> : isXSmall ? (
         <motion.div variants={containerVariants} initial="hidden" animate="visible">
             <motion.div variants={itemVariants}>
-                <Welcome />
-            </motion.div>
-            <motion.div variants={itemVariants}>
                 <MonthlyRevenue value={revenue} />
             </motion.div>
             <VerticalSpacer />
@@ -150,9 +146,6 @@ const Dashboard = () => {
         </motion.div>
     ) : isSmall ? (
         <motion.div variants={containerVariants} initial="hidden" animate="visible">
-            <motion.div variants={itemVariants} style={styles.singleCol}>
-                <Welcome />
-            </motion.div>
             <motion.div variants={itemVariants} style={styles.flex}>
                 <MonthlyRevenue value={revenue} />
                 <Spacer />
@@ -178,9 +171,6 @@ const Dashboard = () => {
         </motion.div>
     ) : (
         <motion.div variants={containerVariants} initial="hidden" animate="visible">
-            <motion.div variants={itemVariants}>
-                <Welcome />
-            </motion.div>
             <motion.div variants={itemVariants} style={styles.flex}>
                 <div style={styles.leftCol}>
                     <div style={styles.flex}>

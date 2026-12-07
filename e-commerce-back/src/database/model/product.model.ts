@@ -15,6 +15,7 @@ export interface IProduct extends Document {
   variants?: string | null;
   subcategoryId: Types.ObjectId;
   addedByEmail: string;
+  isFeatured: boolean;
   isActive: boolean;
 }
 
@@ -33,6 +34,7 @@ const productSchema = new Schema<IProduct>(
     variants: { type: String, default: null },
     subcategoryId: { type: Schema.Types.ObjectId, ref: "Subcategory", required: true },
     addedByEmail: { type: String, required: true },
+    isFeatured: { type: Boolean, default: true },
     isActive: { type: Boolean, default: true },
   },
   { timestamps: true },

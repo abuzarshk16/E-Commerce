@@ -65,15 +65,6 @@ const CategoryGrid = () => {
                 <Typography variant="h5" component="h2" align="center">
                   {record.en_name}
                 </Typography>
-                {record.ar_name && (
-                  <Typography
-                    variant="body2"
-                    align="center"
-                    color="text.secondary"
-                  >
-                    {record.ar_name}
-                  </Typography>
-                )}
               </CardContent>
               <CardActions sx={{ justifyContent: "center" }}>
                 <EditButton />
@@ -91,8 +82,6 @@ const CategoryTable = () => {
   return (
     <Datagrid rowClick="edit">
       <TextField source="en_name" label={translate("pos.categories.columns.name_en")} />
-      <TextField source="ar_name" label={translate("pos.categories.columns.name_ar")} />
-      <TextField source="fr_name" label={translate("pos.categories.columns.name_fr")} />
       <BooleanField source="isActive" label={translate("pos.categories.columns.active")} />
       <EditButton />
     </Datagrid>

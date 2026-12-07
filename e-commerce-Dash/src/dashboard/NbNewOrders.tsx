@@ -15,6 +15,7 @@ const NbNewOrders = (props: Props) => {
         <CardWithIcon
             to="/orders"
             icon={ShoppingCartIcon}
+            tone="orders"
             title={translate('pos.dashboard.new_orders')}
             subtitle={value}
         />

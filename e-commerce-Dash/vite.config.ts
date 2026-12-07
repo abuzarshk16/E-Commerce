@@ -2,6 +2,7 @@ import { defineConfig } from 'vite';
 import path from 'path';
 import fs from 'fs';
 import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
 import { visualizer } from 'rollup-plugin-visualizer';
 import preserveDirectives from 'rollup-preserve-directives';
 
@@ -41,6 +42,7 @@ export default defineConfig(async ({ mode }) => {
     return {
         plugins: [
             react(),
+            tailwindcss(),
             visualizer({
                 open: process.env.NODE_ENV !== 'CI',
                 filename: './dist/stats.html',

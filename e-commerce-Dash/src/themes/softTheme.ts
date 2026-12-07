@@ -4,15 +4,15 @@ import { defaultTheme } from "react-admin";
 export const softDarkTheme = {
   palette: {
     primary: {
-      main: "#FF8C99",
+      main: "#60a5fa",
     },
     secondary: {
-      main: "#5C6BC0",
+      main: "#ec4899",
     },
     mode: "dark" as "dark",
   },
   typography: {
-    fontFamily: "'Montserrat', sans-serif",
+    fontFamily: "'Inter', sans-serif",
   },
   sidebar: {
     width: 200,
@@ -22,9 +22,9 @@ export const softDarkTheme = {
     RaMenuItemLink: {
       styleOverrides: {
         root: {
-          borderInlineStart: "3px solid #000",
+          borderInlineStart: "3px solid #17212f",
           "&.RaMenuItemLink-active": {
-            borderInlineStart: "3px solid #FF8C99",
+            borderInlineStart: "3px solid #93c5fd",
           },
         },
       },
@@ -35,8 +35,8 @@ export const softDarkTheme = {
     MuiAppBar: {
       styleOverrides: {
         colorSecondary: {
-          color: "#ffffffb3",
-          backgroundColor: "#616161",
+          color: "#f0f7ff",
+          backgroundColor: "#212d3d",
         },
       },
       defaultProps: {
@@ -46,7 +46,7 @@ export const softDarkTheme = {
     RaToolbar: {
       styleOverrides: {
         root: {
-          backgroundColor: grey[800],
+          backgroundColor: "#212d3d",
         },
       },
     },
@@ -56,25 +56,25 @@ export const softDarkTheme = {
 export const softLightTheme = {
   palette: {
     primary: {
-      main: "#FF7483",
+      main: "#60a5fa",
     },
     secondary: {
-      light: "#7986CB",
-      main: "#3F51B5",
-      dark: "#1A237E",
-      contrastText: "#fff",
+      light: "#f9a8d4",
+      main: "#ec4899",
+      dark: "#be185d",
+      contrastText: "#ffffff",
     },
     success: {
-      main: "#FF7483",
-      light: "#FFE0E3",
+      main: "#2ec4b6",
+      light: "#d8f5f0",
     },
     background: {
-      default: "#fcfcfe",
+      default: "#f4eff7",
     },
     mode: "light" as "light",
   },
   typography: {
-    fontFamily: "'Montserrat', sans-serif",
+    fontFamily: "'Inter', sans-serif",
   },
   shape: {
     borderRadius: 10,
@@ -89,7 +89,7 @@ export const softLightTheme = {
         root: {
           borderInlineStart: "3px solid #fff",
           "&.RaMenuItemLink-active": {
-            borderInlineStart: "3px solid #FF7483",
+            borderInlineStart: "3px solid #60a5fa",
           },
         },
       },
@@ -100,7 +100,7 @@ export const softLightTheme = {
           boxShadow: "none",
         },
         root: {
-          border: "1px solid #e0e0e3",
+          border: "1px solid #e8e0ee",
           backgroundClip: "padding-box",
         },
       },
@@ -108,7 +108,7 @@ export const softLightTheme = {
     MuiAppBar: {
       styleOverrides: {
         colorSecondary: {
-          color: "#808080",
+          color: "#302838",
           backgroundColor: "#fff",
         },
       },
@@ -119,10 +119,10 @@ export const softLightTheme = {
     MuiLinearProgress: {
       styleOverrides: {
         colorPrimary: {
-          backgroundColor: "#f5f5f5",
+          backgroundColor: "#e0f2fe",
         },
         barColorPrimary: {
-          backgroundColor: "#d7d7d7",
+          backgroundColor: "#60a5fa",
         },
       },
     },
@@ -136,17 +136,17 @@ export const softLightTheme = {
     RaToolbar: {
       styleOverrides: {
         root: {
-          backgroundColor: grey[300],
+          backgroundColor: "#ffffff",
         },
       },
     },
     MuiAlert: {
       styleOverrides: {
         standardSuccess: {
-          backgroundColor: "#FFE0E3",
-          color: "#8C3A42",
+          backgroundColor: "#d8f5f0",
+          color: "#0f766e",
           "& .MuiAlert-icon": {
-            color: "#FF7483",
+            color: "#0f766e",
           },
         },
       },

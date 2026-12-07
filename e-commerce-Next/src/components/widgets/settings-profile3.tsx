@@ -202,7 +202,7 @@ const SettingsProfile3 = ({ className }: SettingsProfile3Props) => {
               <p className="text-xs font-medium text-muted-foreground">{t("memberSince")}</p>
               <p className="mt-0.5 text-sm">
                 {createdAt
-                  ? new Date(createdAt).toLocaleDateString("en-US", {
+                  ? new Date(createdAt).toLocaleDateString("en-PK", {
                       year: "numeric",
                       month: "long",
                     })

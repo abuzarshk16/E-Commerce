@@ -29,7 +29,7 @@ export type PriceType = {
 
 const formatterCache = new Map<string, Intl.NumberFormat>();
 
-function formatCurrency(value: number, currency = "USD", locale = "en-US") {
+function formatCurrency(value: number, currency = "PKR", locale = "en-PK") {
   const key = `${locale}-${currency}`;
   if (!formatterCache.has(key)) {
     formatterCache.set(
@@ -52,7 +52,7 @@ const Price = ({ className, children, onSale }: PriceProps) => {
 
 const PriceValue = ({
   price,
-  currency = "USD",
+  currency = "PKR",
   variant = "regular",
   className,
 }: PriceValueProps) => {

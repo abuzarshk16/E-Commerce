@@ -44,7 +44,7 @@ const PRODUCT_CARD: Product = {
   price: {
     regular: 499.0,
     sale: 399.0,
-    currency: "USD",
+    currency: "PKR",
   },
   badge: {
     text: "Selling fast!",

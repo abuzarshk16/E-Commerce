@@ -13,6 +13,23 @@ export default ({ children }: { children: React.ReactNode }) => (
             sx={{
                 backgroundColor: theme =>
                     (theme.vars || theme).palette.background.default,
+                '& .RaSidebar-paper': {
+                    backgroundColor: theme =>
+                        theme.palette.mode === 'dark'
+                            ? '#17212f !important'
+                            : '#ffffff !important',
+                    borderRight: theme =>
+                        `1px solid ${
+                            theme.palette.mode === 'dark'
+                                ? '#304052'
+                                : '#dceaf5'
+                        }`,
+                    boxShadow: 'none',
+                    color: theme =>
+                        theme.palette.mode === 'dark'
+                            ? '#f0f7ff'
+                            : '#273849',
+                },
             }}
         >
             <motion.div

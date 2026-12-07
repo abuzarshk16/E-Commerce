@@ -2,8 +2,20 @@ import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
 const withNextIntl = createNextIntlPlugin();
+const apiOrigin = (
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:3007/v1"
+).replace(/\/v1\/?$/, "");
 
 const nextConfig: NextConfig = {
+  devIndicators: false,
+  async rewrites() {
+    return [
+      {
+        source: "/uploads/:path*",
+        destination: `${apiOrigin}/uploads/:path*`,
+      },
+    ];
+  },
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "deifkwefumgah.cloudfront.net" },

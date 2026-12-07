@@ -82,7 +82,7 @@ const LoadedGridList = () => {
                                     color="inherit"
                                     options={{
                                         style: 'currency',
-                                        currency: 'USD',
+                                        currency: 'PKR',
                                     }}
                                     sx={{
                                         display: 'inline',

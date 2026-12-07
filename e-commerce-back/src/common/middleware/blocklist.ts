@@ -1,5 +1,6 @@
 /** Middleware that checks Redis for blocked IPs and rejects blocked requests. */
 import { Request, Response, NextFunction } from "express";
+import { env } from "../../../config/env.service.js";
 import { getClient } from "../../database/redis.connection.js";
 
 /**
@@ -14,6 +15,11 @@ export const blocklistMiddleware = async (
   res: Response,
   next: NextFunction,
 ): Promise<void> => {
+  if (!env.REDIS_URL) {
+    next();
+    return;
+  }
+
   const ip = req.ip;
   if (!ip) {
     next();

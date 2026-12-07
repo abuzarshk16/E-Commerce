@@ -46,13 +46,13 @@ const ProductEdit = () => {
         >
             <SimpleForm>
                 <TextInput source="en_name" validate={required()} fullWidth label={translate("pos.products.form.name_en")} />
-                <TextInput source="ar_name" fullWidth label={translate("pos.products.form.name_ar")} />
-                <TextInput source="fr_name" fullWidth label={translate("pos.products.form.name_fr")} />
                 <TextInput source="en_description" validate={required()} fullWidth multiline rows={3} label={translate("pos.products.form.description_en")} />
-                <TextInput source="ar_description" fullWidth multiline rows={3} label={translate("pos.products.form.description_ar")} />
-                <TextInput source="fr_description" fullWidth multiline rows={3} label={translate("pos.products.form.description_fr")} />
                 <NumberInput source="price" validate={required()} min={1} fullWidth />
                 <NumberInput source="discount" min={0} max={100} fullWidth label={translate("pos.products.form.discount_percent")} />
+                <BooleanInput
+                    source="isFeatured"
+                    label={translate("pos.products.form.featured")}
+                />
 
                 <SubcategoryInput />
 

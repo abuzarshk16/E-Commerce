@@ -71,7 +71,7 @@ export default function ProductDetail() {
     const alreadyIn = isInWishlist(String(data._id));
     toggleItem({
       _id: String(data._id),
-      name: getLocalizedField(data, "name", locale as "en" | "fr" | "ar"),
+      name: getLocalizedField(data, "name", "en"),
       image: parseImageURLs(data)[0],
       price: salePrice ?? data.price,
       originalPrice: salePrice ? data.price : undefined,
@@ -88,12 +88,12 @@ export default function ProductDetail() {
 
   const productData: ProductDetailData = {
     _id: data._id,
-    name: getLocalizedField(data, "name", locale as "en" | "fr" | "ar"),
-    description: getLocalizedField(data, "description", locale as "en" | "fr" | "ar"),
+    name: getLocalizedField(data, "name", "en"),
+    description: getLocalizedField(data, "description", "en"),
     price: data.price,
     salePrice,
     originalPrice: data.price,
-    currency: "EGP",
+    currency: "PKR",
     images: parseImageURLs(data),
     locale,
   };

@@ -13,6 +13,13 @@ interface GoogleUser {
   role: string;
 }
 
+const getVerificationSecret = (): string => {
+  if (!env.verifySignature) {
+    throw new Error("VERIFY_SIGNATURE_MY must be set in config/.env");
+  }
+  return env.verifySignature;
+};
+
 export const googleSignupHandler = (req: Request, res: Response): void => {
   const user = req.user as GoogleUser;
   if (!user) {
@@ -91,7 +98,7 @@ export const signupHandler = async (req: Request, res: Response): Promise<void> 
       return;
     }
 
-    const verifyToken = jwt.sign({ _id: String(user._id) }, env.verifySignature || "my", {
+    const verifyToken = jwt.sign({ _id: String(user._id) }, getVerificationSecret(), {
       expiresIn: "1h",
     });
     const verifyLink = `${env.base_url}/v1/auth/verify-email/${verifyToken}`;
@@ -154,7 +161,7 @@ export const loginHandler = async (req: Request, res: Response): Promise<void> =
 export const verifyEmail = async (req: Request, res: Response): Promise<void> => {
   try {
     const token = req.params.token as string;
-    const decoded = jwt.verify(token, env.verifySignature || "my") as jwt.JwtPayload;
+    const decoded = jwt.verify(token, getVerificationSecret()) as jwt.JwtPayload;
 
     const user = await userModel.findById(decoded._id);
     if (!user) {
@@ -191,7 +198,7 @@ export const resendVerifyEmail = async (req: Request, res: Response): Promise<vo
       return;
     }
 
-    const verifyToken = jwt.sign({ _id: String(user._id) }, env.verifySignature || "my", {
+    const verifyToken = jwt.sign({ _id: String(user._id) }, getVerificationSecret(), {
       expiresIn: "1h",
     });
     const verifyLink = `${env.base_url}/v1/auth/verify-email/${verifyToken}`;
@@ -220,7 +227,7 @@ export const forgotPasswordHandler = async (req: Request, res: Response): Promis
       return;
     }
 
-    const resetToken = jwt.sign({ _id: String(user._id) }, env.verifySignature || "my", {
+    const resetToken = jwt.sign({ _id: String(user._id) }, getVerificationSecret(), {
       expiresIn: "15m",
     });
     const redis = await getClient().catch(() => null);
@@ -249,7 +256,7 @@ export const resetPasswordHandler = async (req: Request, res: Response): Promise
       res.status(400).json({ message: "Passwords do not match" });
       return;
     }
-    const decoded = jwt.verify(token, env.verifySignature || "my") as jwt.JwtPayload;
+    const decoded = jwt.verify(token, getVerificationSecret()) as jwt.JwtPayload;
     const redis = await getClient().catch(() => null);
     const redisId = redis ? await redis.get(`reset:${token}`) : null;
     if (!redisId || String(redisId) !== String(decoded._id)) {

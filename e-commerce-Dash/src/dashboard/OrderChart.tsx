@@ -32,7 +32,7 @@ echarts.use([
 ]);
 
 const dateFormatter = (date: number): string =>
-    new Date(date).toLocaleDateString();
+    new Date(date).toLocaleDateString('en-PK');
 
 const aggregateOrdersByDay = (orders: any[]): { [key: string]: number } =>
     orders
@@ -83,7 +83,7 @@ const OrderChart = (props: { orders?: any[] }) => {
                 yAxis: {
                     type: 'value',
                     axisLabel: {
-                        formatter: (value: number) => `EGP ${value}`,
+                        formatter: (value: number) => `PKR ${value}`,
                     },
                     splitLine: {
                         show: true,
@@ -97,7 +97,7 @@ const OrderChart = (props: { orders?: any[] }) => {
                     trigger: 'axis',
                     formatter: (params: any) => {
                         const param = params[0];
-                        return `${dateFormatter(param.value[0])}: EGP ${param.value[1]}`;
+                        return `${dateFormatter(param.value[0])}: PKR ${param.value[1]}`;
                     },
                     axisPointer: {
                         type: 'line',
@@ -130,17 +130,17 @@ const OrderChart = (props: { orders?: any[] }) => {
                                 [
                                     {
                                         offset: 0.05,
-                                        color: 'rgba(255, 116, 131, 0.8)',
+                                        color: 'rgba(96, 165, 250, 0.8)',
                                     },
                                     {
                                         offset: 0.95,
-                                        color: 'rgba(255, 116, 131, 0)',
+                                        color: 'rgba(96, 165, 250, 0)',
                                     },
                                 ]
                             ),
                         },
                         lineStyle: {
-                            color: '#FF7483',
+                            color: '#60a5fa',
                             width: 2,
                         },
                         data: revenueData.map(item => [item.date, item.total]),
